@@ -4,600 +4,262 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shortcuts</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                    },
-                    colors: {
-                        zinc: {
-                            50: '#fafafa',
-                            100: '#f4f4f5',
-                            200: '#e4e4e7',
-                            300: '#d4d4d8',
-                            400: '#a1a1aa',
-                            500: '#71717a',
-                            600: '#52525b',
-                            700: '#3f3f46',
-                            800: '#27272a',
-                            900: '#18181b',
-                        }
-                    }
-                }
-            }
-        }
+            theme: { extend: { fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] } } }
+        };
     </script>
     <style>
-        /* Enforce crisp, minimal styling with zero bouncy animations */
-        * {
-            transition: none !important;
-            animation: none !important;
-        }
-        body {
-            background-color: #f4f4f5;
-            color: #18181b;
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-        /* Subtle grayscale filter on favicons so they match the monochrome palette until hovered */
-        .favicon-img {
-            filter: grayscale(100%) contrast(1.05);
-        }
-        .shortcut-card:hover .favicon-img {
-            filter: grayscale(0%);
-        }
+        * { transition: none !important; animation: none !important; }
+        body { background: #f4f4f5; color: #18181b; font-family: Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+        .favicon-img { filter: grayscale(100%) contrast(1.05); }
+        .shortcut-card:hover .favicon-img { filter: grayscale(0%); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-
-    <!-- Top Header Bar -->
     <header class="bg-white border-b border-zinc-200 sticky top-0 z-10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-6 h-6 bg-zinc-100 border border-zinc-300 rounded flex items-center justify-center">
-                        <svg class="w-3.5 h-3.5 text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
-                        </svg>
-                    </div>
+                    <div class="w-6 h-6 bg-zinc-100 border border-zinc-300 rounded flex items-center justify-center" aria-hidden="true">↗</div>
                     <h1 class="text-base font-semibold tracking-tight text-zinc-900">Shortcuts</h1>
                     <span id="shortcutCount" class="text-xs font-medium text-zinc-500 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded">0</span>
                 </div>
-
-                <!-- Mobile Add Button -->
-                <button id="openAddModalBtnMobile" type="button" class="sm:hidden inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium px-3 py-2 rounded border border-zinc-900 cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
-                    </svg>
-                    Add
-                </button>
+                <button id="openAddModalBtnMobile" type="button" class="sm:hidden inline-flex items-center gap-1.5 bg-zinc-900 text-white text-xs font-medium px-3 py-2 rounded">+ Add</button>
             </div>
-
-            <!-- Search & Desktop Add Action -->
             <div class="flex items-center gap-2.5 w-full sm:w-auto">
                 <div class="relative flex-1 sm:w-64">
-                    <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
-                    </svg>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        placeholder="Filter links..." 
-                        autocomplete="off"
-                        class="w-full bg-zinc-100 border border-zinc-200 focus:bg-white focus:border-zinc-400 focus:outline-none text-sm text-zinc-900 placeholder-zinc-400 pl-9 pr-8 py-1.5 rounded"
-                    >
-                    <button id="clearSearchBtn" type="button" title="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 p-0.5 cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                    </button>
+                    <input type="search" id="searchInput" placeholder="Filter links..." autocomplete="off" class="w-full bg-zinc-100 border border-zinc-200 focus:bg-white focus:border-zinc-400 focus:outline-none text-sm text-zinc-900 placeholder-zinc-400 px-3 py-1.5 rounded">
                 </div>
-
-                <button id="openAddModalBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-medium px-3.5 py-1.5 rounded border border-zinc-900 cursor-pointer whitespace-nowrap">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
-                    </svg>
-                    Add Shortcut
-                </button>
+                <button id="openAddModalBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 bg-zinc-900 text-white text-sm font-medium px-3.5 py-1.5 rounded">+ Add Shortcut</button>
             </div>
         </div>
     </header>
 
-    <!-- Main Grid Workspace -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
-        <!-- Shortcuts Grid -->
-        <div id="shortcutsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-            <!-- Shortcut cards rendered via JS -->
-        </div>
-
-        <!-- Empty State (Shown when 0 shortcuts or no search match) -->
+        <div id="shortcutsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
         <div id="emptyState" class="hidden bg-white border border-zinc-200 rounded p-10 text-center max-w-md mx-auto mt-8">
-            <div class="w-10 h-10 bg-zinc-100 border border-zinc-200 rounded mx-auto flex items-center justify-center mb-3">
-                <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
-                </svg>
-            </div>
             <h2 id="emptyStateTitle" class="text-sm font-semibold text-zinc-900 mb-1">No shortcuts yet</h2>
             <p id="emptyStateDesc" class="text-xs text-zinc-500 mb-4">Add a link to create your first quick-access box.</p>
-            <button id="emptyStateAddBtn" type="button" class="inline-flex items-center gap-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-xs font-medium px-3.5 py-2 rounded border border-zinc-300 cursor-pointer">
-                + Add Shortcut
-            </button>
+            <button id="emptyStateAddBtn" type="button" class="inline-flex items-center gap-1.5 bg-zinc-100 text-zinc-900 text-xs font-medium px-3.5 py-2 rounded border border-zinc-300">+ Add Shortcut</button>
         </div>
     </main>
 
-    <!-- Add / Edit Shortcut Modal -->
     <div id="shortcutModal" class="hidden fixed inset-0 z-50 bg-zinc-900/30 flex items-center justify-center p-4">
         <div class="bg-white border border-zinc-300 rounded w-full max-w-md overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="px-5 py-3.5 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between">
                 <h3 id="modalTitle" class="text-sm font-semibold text-zinc-900">New Shortcut</h3>
-                <button id="closeModalBtn" type="button" class="text-zinc-400 hover:text-zinc-800 p-1 rounded cursor-pointer" aria-label="Close">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+                <button id="closeModalBtn" type="button" class="text-zinc-500 p-1" aria-label="Close">✕</button>
             </div>
-
             <form id="shortcutForm" class="p-5 space-y-4">
                 <input type="hidden" id="shortcutId">
-
                 <div>
-                    <label for="urlInput" class="block text-xs font-medium text-zinc-700 mb-1.5">
-                        Website URL <span class="text-zinc-400">*</span>
-                    </label>
-                    <input 
-                        type="text" 
-                        id="urlInput" 
-                        placeholder="example.com or https://example.com" 
-                        required
-                        class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-zinc-900 focus:outline-none text-sm text-zinc-900 placeholder-zinc-400 px-3 py-2 rounded"
-                    >
-                    <p id="urlError" class="hidden text-xs text-zinc-700 bg-zinc-100 border border-zinc-300 px-2.5 py-1.5 rounded mt-1.5">
-                        Please enter a valid web address.
-                    </p>
+                    <label for="urlInput" class="block text-xs font-medium text-zinc-700 mb-1.5">Website URL <span class="text-zinc-400">*</span></label>
+                    <input type="text" id="urlInput" placeholder="example.com or https://example.com" required class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-zinc-900 focus:outline-none text-sm px-3 py-2 rounded">
+                    <p id="urlError" class="hidden text-xs text-zinc-700 bg-zinc-100 border border-zinc-300 px-2.5 py-1.5 rounded mt-1.5">Please enter a valid web address.</p>
                 </div>
-
                 <div>
-                    <label for="titleInput" class="block text-xs font-medium text-zinc-700 mb-1.5">
-                        Name <span class="text-zinc-400 font-normal">(optional — auto-fills from link)</span>
-                    </label>
-                    <input 
-                        type="text" 
-                        id="titleInput" 
-                        placeholder="e.g. Wikipedia" 
-                        maxlength="60"
-                        class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-zinc-900 focus:outline-none text-sm text-zinc-900 placeholder-zinc-400 px-3 py-2 rounded"
-                    >
+                    <label for="titleInput" class="block text-xs font-medium text-zinc-700 mb-1.5">Name <span class="text-zinc-400 font-normal">(optional — auto-fills from link)</span></label>
+                    <input type="text" id="titleInput" placeholder="e.g. Wikipedia" maxlength="60" class="w-full bg-zinc-50 border border-zinc-300 focus:bg-white focus:border-zinc-900 focus:outline-none text-sm px-3 py-2 rounded">
                 </div>
-
                 <div class="pt-2 flex items-center justify-end gap-2 border-t border-zinc-100">
-                    <button id="cancelModalBtn" type="button" class="px-3.5 py-1.5 text-xs font-medium text-zinc-600 bg-zinc-100 hover:bg-zinc-200 border border-zinc-200 rounded cursor-pointer">
-                        Cancel
-                    </button>
-                    <button type="submit" id="saveShortcutBtn" class="px-4 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-900 rounded cursor-pointer">
-                        Save Shortcut
-                    </button>
+                    <button id="cancelModalBtn" type="button" class="px-3.5 py-1.5 text-xs font-medium text-zinc-600 bg-zinc-100 border border-zinc-200 rounded">Cancel</button>
+                    <button type="submit" class="px-4 py-1.5 text-xs font-medium text-white bg-zinc-900 border border-zinc-900 rounded">Save Shortcut</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal (Replaces browser confirm()) -->
     <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-zinc-900/30 flex items-center justify-center p-4">
-        <div class="bg-white border border-zinc-300 rounded w-full max-w-sm overflow-hidden" role="dialog" aria-modal="true">
+        <div class="bg-white border border-zinc-300 rounded w-full max-w-sm overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
             <div class="p-5">
-                <h3 class="text-sm font-semibold text-zinc-900 mb-1.5">Delete shortcut?</h3>
-                <p class="text-xs text-zinc-600 leading-relaxed">
-                    Remove <span id="deleteTargetName" class="font-medium text-zinc-900">this link</span> from your shortcuts? This cannot be undone.
-                </p>
+                <h3 id="deleteTitle" class="text-sm font-semibold text-zinc-900 mb-1.5">Delete shortcut?</h3>
+                <p class="text-xs text-zinc-600 leading-relaxed">Remove <span id="deleteTargetName" class="font-medium text-zinc-900">this link</span> from your shortcuts? This cannot be undone.</p>
+                <label class="mt-4 flex items-center gap-2 text-xs text-zinc-700 cursor-pointer">
+                    <input id="dontShowDeleteAgain" type="checkbox" class="h-4 w-4 accent-zinc-900 rounded">
+                    <span>Don't show this again</span>
+                </label>
             </div>
             <div class="px-5 py-3 bg-zinc-50 border-t border-zinc-200 flex items-center justify-end gap-2">
-                <button id="cancelDeleteBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-zinc-600 bg-white hover:bg-zinc-100 border border-zinc-300 rounded cursor-pointer">
-                    Cancel
-                </button>
-                <button id="confirmDeleteBtn" type="button" class="px-3.5 py-1.5 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-900 rounded cursor-pointer">
-                    Delete
-                </button>
+                <button id="cancelDeleteBtn" type="button" class="px-3 py-1.5 text-xs font-medium text-zinc-600 bg-white border border-zinc-300 rounded">Cancel</button>
+                <button id="confirmDeleteBtn" type="button" class="px-3.5 py-1.5 text-xs font-medium text-white bg-zinc-900 border border-zinc-900 rounded">Delete</button>
             </div>
         </div>
     </div>
 
     <script>
-        /**
-         * Minimalist Shortcut Manager
-         * Pure client-side storage using localStorage, zero heavy animations, strict gray/white palette.
-         */
         const STORAGE_KEY = 'minimal_shortcuts_v1';
-
-        // Starter items populated only on very first visit when storage key does not exist
+        const DELETE_CONFIRMATION_KEY = 'minimal_shortcuts_skip_delete_confirmation_v1';
         const DEFAULT_SHORTCUTS = [
             { id: '1', title: 'Wikipedia', url: 'https://www.wikipedia.org' },
             { id: '2', title: 'GitHub', url: 'https://github.com' },
             { id: '3', title: 'YouTube', url: 'https://www.youtube.com' },
             { id: '4', title: 'Google Scholar', url: 'https://scholar.google.com' }
         ];
-
-        // Application State
         let shortcuts = [];
         let searchQuery = '';
         let pendingDeleteId = null;
+        const $ = id => document.getElementById(id);
+        const shortcutsGrid = $('shortcutsGrid');
+        const shortcutModal = $('shortcutModal');
+        const deleteModal = $('deleteModal');
+        const deleteCheckbox = $('dontShowDeleteAgain');
 
-        // DOM References
-        const shortcutsGrid = document.getElementById('shortcutsGrid');
-        const shortcutCount = document.getElementById('shortcutCount');
-        const emptyState = document.getElementById('emptyState');
-        const emptyStateTitle = document.getElementById('emptyStateTitle');
-        const emptyStateDesc = document.getElementById('emptyStateDesc');
-        const emptyStateAddBtn = document.getElementById('emptyStateAddBtn');
-
-        const searchInput = document.getElementById('searchInput');
-        const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-        // Add/Edit Modal Elements
-        const shortcutModal = document.getElementById('shortcutModal');
-        const modalTitle = document.getElementById('modalTitle');
-        const shortcutForm = document.getElementById('shortcutForm');
-        const shortcutIdInput = document.getElementById('shortcutId');
-        const urlInput = document.getElementById('urlInput');
-        const titleInput = document.getElementById('titleInput');
-        const urlError = document.getElementById('urlError');
-
-        // Delete Modal Elements
-        const deleteModal = document.getElementById('deleteModal');
-        const deleteTargetName = document.getElementById('deleteTargetName');
-        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
-        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-
-        /**
-         * Initialize application state from localStorage
-         */
         function loadShortcuts() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw === null) {
-                    shortcuts = [...DEFAULT_SHORTCUTS];
-                    saveShortcuts();
-                } else {
-                    const parsed = JSON.parse(raw);
-                    shortcuts = Array.isArray(parsed) ? parsed : [];
-                }
-            } catch (err) {
-                console.error('Failed to read shortcuts from localStorage:', err);
+                shortcuts = raw === null ? [...DEFAULT_SHORTCUTS] : JSON.parse(raw);
+                if (!Array.isArray(shortcuts)) shortcuts = [];
+                if (raw === null) saveShortcuts();
+            } catch (error) {
+                console.error('Failed to read shortcuts from localStorage:', error);
                 shortcuts = [...DEFAULT_SHORTCUTS];
             }
         }
-
-        /**
-         * Persist shortcuts array to localStorage
-         */
         function saveShortcuts() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(shortcuts));
-            } catch (err) {
-                console.error('Failed to save shortcuts to localStorage:', err);
-            }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(shortcuts)); }
+            catch (error) { console.error('Failed to save shortcuts to localStorage:', error); }
         }
-
-        /**
-         * Normalize user-pasted URL: trims whitespace, prepends https:// if missing, validates structure
-         */
+        function skipDeleteConfirmation() {
+            try { return localStorage.getItem(DELETE_CONFIRMATION_KEY) === 'true'; }
+            catch (error) { return false; }
+        }
         function normalizeUrl(rawUrl) {
-            let trimmed = rawUrl.trim();
-            if (!trimmed) return null;
-
-            if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(trimmed)) {
-                trimmed = 'https://' + trimmed;
-            }
-
+            let value = rawUrl.trim();
+            if (!value) return null;
+            if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(value)) value = 'https://' + value;
             try {
-                const parsed = new URL(trimmed);
-                if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
-                    (parsed.hostname.includes('.') || parsed.hostname === 'localhost')) {
-                    return parsed.href;
-                }
-                return null;
-            } catch {
-                return null;
-            }
+                const url = new URL(value);
+                return (url.protocol === 'http:' || url.protocol === 'https:') && (url.hostname.includes('.') || url.hostname === 'localhost') ? url.href : null;
+            } catch { return null; }
         }
-
-        /**
-         * Extract clean readable domain (e.g., "github.com") from full URL
-         */
-        function extractDomain(urlString) {
-            try {
-                const parsed = new URL(urlString);
-                return parsed.hostname.replace(/^www\./, '');
-            } catch {
-                return urlString;
-            }
+        function domainOf(value) {
+            try { return new URL(value).hostname.replace(/^www\./, ''); }
+            catch { return value; }
         }
-
-        /**
-         * Build a fallback title from domain if the user leaves Name blank
-         */
-        function generateTitleFromUrl(urlString) {
-            const domain = extractDomain(urlString);
-            const mainPart = domain.split('.')[0] || domain;
-            return mainPart.charAt(0).toUpperCase() + mainPart.slice(1);
+        function escapeHtml(value) {
+            const element = document.createElement('span');
+            element.textContent = value;
+            return element.innerHTML;
         }
-
-        /**
-         * Safely escape HTML characters to prevent XSS
-         */
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        /**
-         * Render the shortcut boxes grid
-         */
         function renderShortcuts() {
             const query = searchQuery.trim().toLowerCase();
-            const filtered = query
-                ? shortcuts.filter(item =>
-                    item.title.toLowerCase().includes(query) ||
-                    item.url.toLowerCase().includes(query)
-                )
-                : shortcuts;
-
-            shortcutCount.textContent = shortcuts.length;
-
-            if (filtered.length === 0) {
+            const filtered = query ? shortcuts.filter(item => item.title.toLowerCase().includes(query) || item.url.toLowerCase().includes(query)) : shortcuts;
+            $('shortcutCount').textContent = shortcuts.length;
+            if (!filtered.length) {
                 shortcutsGrid.innerHTML = '';
                 shortcutsGrid.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-
-                if (shortcuts.length > 0 && query) {
-                    emptyStateTitle.textContent = 'No matching shortcuts';
-                    emptyStateDesc.textContent = `Nothing matched "${searchQuery}".`;
-                    emptyStateAddBtn.classList.add('hidden');
-                } else {
-                    emptyStateTitle.textContent = 'No shortcuts yet';
-                    emptyStateDesc.textContent = 'Add a link to create your first quick-access box.';
-                    emptyStateAddBtn.classList.remove('hidden');
-                }
+                $('emptyState').classList.remove('hidden');
+                const searching = shortcuts.length > 0 && query;
+                $('emptyStateTitle').textContent = searching ? 'No matching shortcuts' : 'No shortcuts yet';
+                $('emptyStateDesc').textContent = searching ? `Nothing matched "${searchQuery}".` : 'Add a link to create your first quick-access box.';
+                $('emptyStateAddBtn').classList.toggle('hidden', Boolean(searching));
                 return;
             }
-
-            emptyState.classList.add('hidden');
+            $('emptyState').classList.add('hidden');
             shortcutsGrid.classList.remove('hidden');
-
             shortcutsGrid.innerHTML = filtered.map(item => {
-                const domain = extractDomain(item.url);
-                const faviconUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`;
-                const safeTitle = escapeHtml(item.title);
-                const safeDomain = escapeHtml(domain);
-                const safeUrl = escapeHtml(item.url);
-
-                return `
-                    <a 
-                        href="${safeUrl}" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        class="shortcut-card group relative flex flex-col justify-between bg-white border border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50/70 rounded p-4 min-h-[104px] cursor-pointer select-none focus:outline-none focus:border-zinc-900"
-                        title="${safeTitle} — ${safeUrl}"
-                    >
-                        <div class="flex items-start justify-between gap-2 mb-3">
-                            <div class="w-8 h-8 rounded bg-zinc-100 border border-zinc-200 flex items-center justify-center shrink-0 overflow-hidden">
-                                <img 
-                                    src="${faviconUrl}" 
-                                    alt="" 
-                                    class="favicon-img w-4 h-4 object-contain"
-                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                                >
-                                <svg style="display:none;" class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="9"></circle>
-                                    <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
-                                </svg>
-                            </div>
-
-                            <div class="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-                                <button 
-                                    type="button" 
-                                    data-action="edit" 
-                                    data-id="${item.id}"
-                                    title="Edit shortcut"
-                                    aria-label="Edit ${safeTitle}"
-                                    class="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-200/70 rounded cursor-pointer"
-                                >
-                                    <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-                                    </svg>
-                                </button>
-                                <button 
-                                    type="button" 
-                                    data-action="delete" 
-                                    data-id="${item.id}"
-                                    title="Delete shortcut"
-                                    aria-label="Delete ${safeTitle}"
-                                    class="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-200/70 rounded cursor-pointer"
-                                >
-                                    <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="min-w-0">
-                            <div class="text-sm font-medium text-zinc-900 truncate">${safeTitle}</div>
-                            <div class="text-xs text-zinc-500 truncate mt-0.5">${safeDomain}</div>
-                        </div>
-                    </a>
-                `;
+                const title = escapeHtml(item.title);
+                const url = escapeHtml(item.url);
+                const domain = escapeHtml(domainOf(item.url));
+                const favicon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domainOf(item.url))}&sz=64`;
+                return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="shortcut-card group relative flex flex-col justify-between bg-white border border-zinc-200 hover:border-zinc-400 rounded p-4 min-h-[104px]" title="${title} — ${url}">
+                    <div class="flex items-start justify-between gap-2 mb-3"><div class="w-8 h-8 rounded bg-zinc-100 border border-zinc-200 flex items-center justify-center shrink-0 overflow-hidden"><img src="${favicon}" alt="" class="favicon-img w-4 h-4 object-contain" onerror="this.style.display='none'"></div>
+                    <div class="flex items-center gap-1"><button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" aria-label="Edit ${title}" class="p-1.5 text-zinc-500 hover:text-zinc-900 rounded">Edit</button><button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="Delete ${title}" class="p-1.5 text-zinc-500 hover:text-zinc-900 rounded">Delete</button></div></div>
+                    <div class="min-w-0"><div class="text-sm font-medium text-zinc-900 truncate">${title}</div><div class="text-xs text-zinc-500 truncate mt-0.5">${domain}</div></div></a>`;
             }).join('');
         }
-
-        /**
-         * Open Add or Edit Modal
-         */
-        function openShortcutModal(editItem = null) {
-            urlError.classList.add('hidden');
-            if (editItem) {
-                modalTitle.textContent = 'Edit Shortcut';
-                shortcutIdInput.value = editItem.id;
-                urlInput.value = editItem.url;
-                titleInput.value = editItem.title;
-            } else {
-                modalTitle.textContent = 'New Shortcut';
-                shortcutIdInput.value = '';
-                urlInput.value = '';
-                titleInput.value = '';
-            }
+        function openShortcutModal(item = null) {
+            $('urlError').classList.add('hidden');
+            $('modalTitle').textContent = item ? 'Edit Shortcut' : 'New Shortcut';
+            $('shortcutId').value = item ? item.id : '';
+            $('urlInput').value = item ? item.url : '';
+            $('titleInput').value = item ? item.title : '';
             shortcutModal.classList.remove('hidden');
-            urlInput.focus();
-            if (editItem) urlInput.select();
+            $('urlInput').focus();
         }
-
-        /**
-         * Close Add/Edit Modal
-         */
         function closeShortcutModal() {
             shortcutModal.classList.add('hidden');
-            shortcutForm.reset();
-            urlError.classList.add('hidden');
+            $('shortcutForm').reset();
+            $('urlError').classList.add('hidden');
         }
-
-        /**
-         * Open Delete Confirmation Modal
-         */
+        function deleteShortcut(id) {
+            shortcuts = shortcuts.filter(item => item.id !== id);
+            saveShortcuts();
+            renderShortcuts();
+        }
         function openDeleteModal(item) {
             pendingDeleteId = item.id;
-            deleteTargetName.textContent = item.title;
+            $('deleteTargetName').textContent = item.title;
+            deleteCheckbox.checked = false;
+            if (skipDeleteConfirmation()) {
+                deleteShortcut(item.id);
+                pendingDeleteId = null;
+                return;
+            }
             deleteModal.classList.remove('hidden');
-            confirmDeleteBtn.focus();
+            $('confirmDeleteBtn').focus();
         }
-
-        /**
-         * Close Delete Confirmation Modal
-         */
         function closeDeleteModal() {
             pendingDeleteId = null;
             deleteModal.classList.add('hidden');
         }
 
-        // --- Event Listeners ---
-
-        document.getElementById('openAddModalBtn').addEventListener('click', () => openShortcutModal());
-        document.getElementById('openAddModalBtnMobile').addEventListener('click', () => openShortcutModal());
-        emptyStateAddBtn.addEventListener('click', () => openShortcutModal());
-
-        document.getElementById('closeModalBtn').addEventListener('click', closeShortcutModal);
-        document.getElementById('cancelModalBtn').addEventListener('click', closeShortcutModal);
-        shortcutModal.addEventListener('click', (e) => {
-            if (e.target === shortcutModal) closeShortcutModal();
-        });
-
-        shortcutForm.addEventListener('submit', (e) => {
-            e.preventEventDefault?.();
-        });
-
-        // Grid Action Delegation (Edit & Delete buttons inside cards)
-        shortcutsGrid.addEventListener('click', (e) => {
-            const actionBtn = e.target.closest('button[data-action]');
-            if (!actionBtn) return;
-
-            e.preventDefault();
-            e.stopPropagation();
-
-            const id = actionBtn.getAttribute('data-id');
-            const action = actionBtn.getAttribute('data-action');
-            const item = shortcuts.find(s => s.id === id);
-            if (!item) return;
-
-            if (action === 'edit') {
-                openShortcutModal(item);
-            } else if (action === 'delete') {
-                openDeleteModal(item);
-            }
-        });
-
-        cancelDeleteBtn.addEventListener('click', closeDeleteModal);
-        deleteModal.addEventListener('click', (e) => {
-            if (e.target === deleteModal) closeDeleteModal();
-        });
-
-        confirmDeleteBtn.addEventListener('click', () => {
-            if (pendingDeleteId) {
-                shortcuts = shortcuts.filter(s => s.id !== pendingDeleteId);
-                saveShortcuts();
-                renderShortcuts();
-            }
-            closeDeleteModal();
-        });
-
-        searchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            if (searchQuery.length > 0) {
-                clearSearchBtn.classList.remove('hidden');
+        $('openAddModalBtn').addEventListener('click', () => openShortcutModal());
+        $('openAddModalBtnMobile').addEventListener('click', () => openShortcutModal());
+        $('emptyStateAddBtn').addEventListener('click', () => openShortcutModal());
+        $('closeModalBtn').addEventListener('click', closeShortcutModal);
+        $('cancelModalBtn').addEventListener('click', closeShortcutModal);
+        shortcutModal.addEventListener('click', event => { if (event.target === shortcutModal) closeShortcutModal(); });
+        $('shortcutForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const url = normalizeUrl($('urlInput').value);
+            if (!url) { $('urlError').classList.remove('hidden'); $('urlInput').focus(); return; }
+            const title = $('titleInput').value.trim() || domainOf(url).split('.')[0].replace(/^./, char => char.toUpperCase());
+            const id = $('shortcutId').value;
+            if (id) {
+                const index = shortcuts.findIndex(item => item.id === id);
+                if (index !== -1) shortcuts[index] = { ...shortcuts[index], title, url };
             } else {
-                clearSearchBtn.classList.add('hidden');
+                shortcuts.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title, url });
             }
-            renderShortcuts();
-        });
-
-        clearSearchBtn.addEventListener('click', () => {
-            searchQuery = '';
-            searchInput.value = '';
-            clearSearchBtn.classList.add('hidden');
-            renderShortcuts();
-            searchInput.focus();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (!shortcutModal.classList.contains('hidden')) {
-                    closeShortcutModal();
-                } else if (!deleteModal.classList.contains('hidden')) {
-                    closeDeleteModal();
-                }
-            }
-        });
-
-        // Handle form submit
-        shortcutForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const normalizedUrl = normalizeUrl(urlInput.value);
-
-            if (!normalizedUrl) {
-                urlError.classList.remove('hidden');
-                urlInput.focus();
-                return;
-            }
-
-            const rawTitle = titleInput.value.trim();
-            const finalTitle = rawTitle || generateTitleFromUrl(normalizedUrl);
-            const existingId = shortcutIdInput.value;
-
-            if (existingId) {
-                const idx = shortcuts.findIndex(s => s.id === existingId);
-                if (idx !== -1) {
-                    shortcuts[idx] = { ...shortcuts[idx], title: finalTitle, url: normalizedUrl };
-                }
-            } else {
-                shortcuts.push({
-                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-                    title: finalTitle,
-                    url: normalizedUrl
-                });
-            }
-
             saveShortcuts();
             renderShortcuts();
             closeShortcutModal();
         });
-
-        // Initialize on Load
+        shortcutsGrid.addEventListener('click', event => {
+            const button = event.target.closest('button[data-action]');
+            if (!button) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const item = shortcuts.find(shortcut => shortcut.id === button.dataset.id);
+            if (!item) return;
+            if (button.dataset.action === 'edit') openShortcutModal(item);
+            else if (button.dataset.action === 'delete') openDeleteModal(item);
+        });
+        $('cancelDeleteBtn').addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', event => { if (event.target === deleteModal) closeDeleteModal(); });
+        $('confirmDeleteBtn').addEventListener('click', () => {
+            if (pendingDeleteId) {
+                if (deleteCheckbox.checked) {
+                    try { localStorage.setItem(DELETE_CONFIRMATION_KEY, 'true'); }
+                    catch (error) { console.error('Failed to save delete confirmation preference:', error); }
+                }
+                deleteShortcut(pendingDeleteId);
+            }
+            closeDeleteModal();
+        });
+        $('searchInput').addEventListener('input', event => { searchQuery = event.target.value; renderShortcuts(); });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                if (!shortcutModal.classList.contains('hidden')) closeShortcutModal();
+                else if (!deleteModal.classList.contains('hidden')) closeDeleteModal();
+            }
+        });
         loadShortcuts();
         renderShortcuts();
     </script>
